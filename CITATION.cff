@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, data, or formalization, please cite it as below."
+authors:
+  - family-names: "Herbin"
+    given-names: "Timothy E."
+    orcid: "https://orcid.org/0009-0003-3707-1216"
+    affiliation: "Scuba Research Collective (ScubaRC)"
+title: "Two-Boundary Vacuum Gravity Across 27 Orders of Magnitude: Ghost-Free Sub-50 um Softening, Horizon-Scale Strain Stiffness, and a Four-Gate Experimental Elimination Map"
+version: 1.0.0
+date-released: 2026-12-27
+url: "https://github.com/ScubaRC/two-boundary-gravity-synthesis"
+license: MIT
