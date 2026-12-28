@@ -1,0 +1,20 @@
+{
+  "title": "Exploratory Note on Finite-Slab Nonlocal Infinite-Derivative Gravity Bounds and Cross-Scale Gravitational Parameterizations",
+  "upload_type": "publication",
+  "publication_type": "workingpaper",
+  "description": "Archived exploratory working note deriving an overflow-safe 3D cylindrical erfc finite-slab Green's function for nonlocal infinite-derivative gravity bounds below 50 um and documenting cross-scale parameter scoping (Buckingham-Pi free exponent and the Cassini Q_2 vs. SPARC spiral-knee constraint).",
+  "creators": [
+    {
+      "name": "Herbin, Timothy E.",
+      "affiliation": "Scuba Research Collective (ScubaRC)",
+      "orcid": "0009-0003-3707-1216"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "infinite-derivative gravity",
+    "short-range gravity",
+    "torsion balance",
+    "Green's function"
+  ]
+}

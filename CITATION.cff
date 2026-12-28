@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-message: "If you use this software, data, or formalization, please cite it as below."
+message: "If you reference this archived exploratory working note or its finite-slab erfc solver, please cite it as below."
 authors:
   - family-names: "Herbin"
     given-names: "Timothy E."
     orcid: "https://orcid.org/0009-0003-3707-1216"
     affiliation: "Scuba Research Collective (ScubaRC)"
-title: "Two-Boundary Vacuum Gravity Across 27 Orders of Magnitude: Ghost-Free Sub-50 um Softening, Horizon-Scale Strain Stiffness, and a Four-Gate Experimental Elimination Map"
+title: "Exploratory Note on Finite-Slab Nonlocal Infinite-Derivative Gravity Bounds and Cross-Scale Gravitational Parameterizations"
 version: 1.0.0
 doi: 10.5281/zenodo.25700331
 date-released: 2026-12-27

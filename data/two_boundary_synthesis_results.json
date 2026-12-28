@@ -26,13 +26,13 @@
         "ruled_out_by_eotwash_today": false
       },
       "icbt_v2_detection_SNR": {
-        "yukawa_alpha_minus1_4p2K_2nuis_sigma": 9.52,
-        "yukawa_alpha_minus1_4p2K_4nuis_sigma": 7.13,
-        "yukawa_alpha_minus1_45mK_4nuis_sigma": 103.53,
-        "ghost_free_idg_4p2K_2nuis_sigma": 10.3,
-        "ghost_free_idg_4p2K_4nuis_sigma": 8.63,
-        "ghost_free_idg_45mK_2nuis_sigma": 219.71,
-        "ghost_free_idg_45mK_4nuis_sigma": 121.2
+        "yukawa_alpha_minus1_4p2K_2nuis_sigma": 39.44,
+        "yukawa_alpha_minus1_4p2K_4nuis_sigma": 21.89,
+        "yukawa_alpha_minus1_45mK_4nuis_sigma": 102.62,
+        "ghost_free_idg_4p2K_2nuis_sigma": 45.16,
+        "ghost_free_idg_4p2K_4nuis_sigma": 26.94,
+        "ghost_free_idg_45mK_2nuis_sigma": 219.1,
+        "ghost_free_idg_45mK_4nuis_sigma": 120.27
       }
     },
     "Planck_2018": {
@@ -56,19 +56,19 @@
         "ruled_out_by_eotwash_today": false
       },
       "icbt_v2_detection_SNR": {
-        "yukawa_alpha_minus1_4p2K_2nuis_sigma": 10.34,
-        "yukawa_alpha_minus1_4p2K_4nuis_sigma": 7.65,
-        "yukawa_alpha_minus1_45mK_4nuis_sigma": 111.17,
-        "ghost_free_idg_4p2K_2nuis_sigma": 11.37,
-        "ghost_free_idg_4p2K_4nuis_sigma": 9.39,
-        "ghost_free_idg_45mK_2nuis_sigma": 238.59,
-        "ghost_free_idg_45mK_4nuis_sigma": 132.96
+        "yukawa_alpha_minus1_4p2K_2nuis_sigma": 42.59,
+        "yukawa_alpha_minus1_4p2K_4nuis_sigma": 23.39,
+        "yukawa_alpha_minus1_45mK_4nuis_sigma": 110.18,
+        "ghost_free_idg_4p2K_2nuis_sigma": 49.34,
+        "ghost_free_idg_4p2K_4nuis_sigma": 29.26,
+        "ghost_free_idg_45mK_2nuis_sigma": 237.85,
+        "ghost_free_idg_45mK_4nuis_sigma": 131.9
       }
     }
   },
   "ghost_free_idg_95CL_reach_um": {
     "eotwash_2020_min_detectable_lc_um": 46.67,
-    "icbt_v2_4p2K_4nuisance_min_detectable_lc_um": 10.71,
+    "icbt_v2_4p2K_4nuisance_min_detectable_lc_um": 7.76,
     "icbt_v2_45mK_4nuisance_min_detectable_lc_um": 5.55,
     "scan_lc_um": [
       2.5,
@@ -105,38 +105,38 @@
       2.16318
     ],
     "icbt_v2_4p2K_4nuis_SNR": [
-      0.0,
-      0.006,
-      0.032,
-      0.148,
-      0.607,
-      1.546,
-      3.349,
-      5.598,
-      8.63,
-      9.39,
-      12.721,
-      16.716,
-      20.171,
-      24.954,
-      26.705
+      0.002,
+      0.025,
+      0.132,
+      0.587,
+      2.258,
+      5.431,
+      11.098,
+      17.847,
+      26.941,
+      29.258,
+      39.527,
+      51.631,
+      61.254,
+      70.627,
+      67.493
     ],
     "icbt_v2_45mK_4nuis_SNR": [
       0.008,
       0.133,
-      0.686,
-      2.968,
-      10.955,
-      25.269,
-      49.471,
-      78.36,
-      121.2,
-      132.965,
-      188.012,
-      255.891,
-      310.077,
-      359.526,
-      333.197
+      0.685,
+      2.964,
+      10.938,
+      25.215,
+      49.297,
+      77.933,
+      120.277,
+      131.9,
+      186.301,
+      253.433,
+      307.05,
+      355.993,
+      329.931
     ]
   },
   "radial_softening_curves": {

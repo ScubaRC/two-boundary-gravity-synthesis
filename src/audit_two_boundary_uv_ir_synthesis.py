@@ -6,24 +6,24 @@
 # ]
 # ///
 """
-Unified Two-Boundary Vacuum-Dielectric Synthesis & Adversarial Field-Theory Break-Test
-======================================================================================
-1. Computes exact CODATA-2022 / Planck-2018 / SH0ES-2022 UV-IR Two-Boundary scales:
-     - IR horizon acceleration: a_0 = c H_0 / (2*pi) = 1.0419e-10 .. 1.1294e-10 m/s^2
-     - UV-IR bending length:    l_c = sqrt(l_P * R_H / (2*pi)) = 18.053 .. 18.793 um
-2. Exposes the local 4th-derivative Pais-Uhlenbeck spin-2 ghost pole (residue -1 at
-   m_g = hbar/(c*l_c) = 10.50..10.93 meV) and derives the exact 3D cylindrical slab
-   kernel for its Ghost-Free Infinite-Derivative Gravity (IDG) entire form-factor
-   completion exp(-l_c^2 Box), verifying machine-precision agreement (< 1e-12) between
-   the analytical complementary-error-function slab kernel and direct numerical k_z
-   Fourier quadrature.
-3. Evaluates Eot-Wash 2020 (s_min = 52 um) vs. Hardened ICBT v2 (s_min = 8.0 um, 4.2 K
-   and 45 mK, 2-nuisance and 4-nuisance etch-self-calibrated) detection SNR on BOTH:
-     (A) Local Yukawa softening:     Phi(r) = -(G_0 M / r) * [1 - exp(-r / l_c)]
-     (B) Ghost-Free IDG softening:   Phi(r) = -(G_0 M / r) * erf(r / (2 * l_c))
-4. Evaluates the 4-Gate Orthogonality & Decoupling Matrix across all four published
-   ScubaRC repositories (Tabletop Big-G, Sub-50 um ICBT v2, Planetary EarthScope G(t),
-   and Cislunar Saddle / SPARC Galaxies).
+Exploratory Finite-Slab Nonlocal Infinite-Derivative Gravity (IDG) erfc Solver & Scale Scoping
+==============================================================================================
+1. Evaluates CODATA-2022 / Planck-2018 / SH0ES-2022 cross-scale benchmarks:
+     - Empirical Milgrom acceleration scale: a_0 = c H_0 / (2*pi) = 1.0419e-10 .. 1.1294e-10 m/s^2
+     - Geometric-mean (beta = 1/2) ansatz:   l_c = sqrt(l_P * R_H / (2*pi)) = 18.053 .. 18.793 um
+       (noting that Buckingham-Pi dimensional analysis admits the full 1-parameter family l_P^(1-beta) R_H^beta).
+2. Contrasts the local 4th-derivative Pais-Uhlenbeck spin-2 ghost pole (residue -1 at
+   m_g = hbar/(c*l_c) = 10.50..10.93 meV) against the nonlocal Infinite-Derivative Gravity (IDG)
+   entire form-factor completion exp(-l_c^2 Box) studied by Edholm, Koshelev & Mazumdar (2016,
+   PRD 94, 104033) and Perivolaropoulos (2017, PRD 95, 084050), deriving the closed-form 3D
+   cylindrical finite-slab erfc Green's function and verifying machine-precision agreement (< 1e-12)
+   against direct numerical k_z Fourier quadrature.
+3. Evaluates Eot-Wash 2020 (s_min = 52 um) vs. simulated ICBT v2 (s_min = 8.0 um, 4.2 K and 45 mK,
+   2-nuisance and 4-nuisance etch-self-calibrated) finite-slab sensitivity on BOTH:
+     (A) Local Yukawa screening:     Phi(r) = -(G_0 M / r) * [1 - exp(-r / l_c)]
+     (B) Nonlocal IDG softening:     Phi(r) = -(G_0 M / r) * erf(r / (2 * l_c))
+4. Evaluates cross-scale acceleration/length decoupling (< 10^-22) across short-range lab and
+   low-acceleration regimes.
 """
 
 from __future__ import annotations

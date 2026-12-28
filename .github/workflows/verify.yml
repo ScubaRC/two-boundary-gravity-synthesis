@@ -1,4 +1,4 @@
-name: Verify Two-Boundary Ghost-Free Synthesis & Lean 4 Proofs
+name: Verify Finite-Slab Nonlocal IDG Note & Auxiliary Checks
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify-synthesis-and-proofs:
+  verify-note-and-checks:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,7 +17,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v4
 
-      - name: Run Ghost-Free Two-Boundary UV-IR Solver & Render Master Sheet
+      - name: Run Finite-Slab erfc Quadrature Check & Render Summary Sheet
         run: |
           uv run src/audit_two_boundary_uv_ir_synthesis.py
           uv run src/render_two_boundary_master_figure.py
@@ -29,12 +29,12 @@ jobs:
           $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan toolchain install stable
           $HOME/.elan/bin/elan default leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan default stable
 
-      - name: Kernel-check all 8 Lean 4 theorems and forbid sorryAx
+      - name: Check auxiliary Lean 4 identities with -DwarningAsError=true and #print axioms
         run: |
           lean --version
-          OUT=$(lean lean/TwoBoundaryVacuumTheorems.lean 2>&1)
+          OUT=$(lean -DwarningAsError=true lean/TwoBoundaryVacuumTheorems.lean 2>&1) || { echo "$OUT"; exit 1; }
           echo "$OUT"
-          if echo "$OUT" | grep -q "sorryAx"; then
+          if echo "$OUT" | grep -Eq "sorryAx|uses 'sorry'"; then
             echo "ERROR: sorryAx detected in TwoBoundaryVacuumTheorems.lean!"
             exit 1
           fi

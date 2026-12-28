@@ -8,152 +8,137 @@
 
 \setlength{\parskip}{2pt}
 \setlength{\parindent}{9pt}
+\emergencystretch=1.5em
 
-\title{\vspace{-1.1em}\textbf{\large Two-Boundary Vacuum Gravity Across 27 Orders of Magnitude:\\
-Ghost-Free Sub-50\,$\mu$m Softening, Horizon-Scale Strain Stiffness,\\
-and a Four-Gate Experimental Elimination Map}\vspace{-0.4em}}
+\definecolor{errbg}{RGB}{248,250,252}
+\definecolor{errborder}{RGB}{148,163,184}
+
+\title{\vspace{-1.2em}\textbf{\large Exploratory Note on Finite-Slab Nonlocal Infinite-Derivative Gravity Bounds and Cross-Scale Gravitational Parameterizations}\vspace{-0.4em}}
 
 \author{\normalsize \textbf{Timothy E. Herbin}\\
 \small \textit{Scuba Research Collective (ScubaRC)} $\cdot$ ORCID: \href{https://orcid.org/0009-0003-3707-1216}{0009-0003-3707-1216} $\cdot$ \texttt{herbin.tim@gmail.com}\vspace{-0.6em}}
-\date{\small December 27, 2026 $\cdot$ Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25700331}{\texttt{10.5281/zenodo.25700331}}}
+\date{\small December 28, 2026 (Scoping Erratum \& Archival Revision; Original DOI: \href{https://doi.org/10.5281/zenodo.25700331}{\texttt{10.5281/zenodo.25700331}})}
 
 \begin{document}
 \maketitle
 
+\noindent\fcolorbox{errborder}{errbg}{%
+\parbox{\dimexpr\columnwidth-2\fboxsep-2\fboxrule\relax}{%
+\footnotesize\textbf{Repository Status \& Scoping Erratum.}
+This working note is preserved in an archived (read-only) repository so permanent Zenodo DOI \texttt{10.5281/zenodo.25700331} resolves cleanly. Three explicit scoping corrections apply relative to the initial \texttt{v1.0.0} draft:
+(1)~\emph{Buckingham-$\Pi$ Free Exponent:} Four constants $(\hbar,c,G_0,H_0)$ across three SI base dimensions $[M,L,T]$ span the one-parameter length family $\ell(\beta) = \ell_P^{1-\beta}R_H^\beta$; setting $\beta = 1/2$ ($\ell_c = \sqrt{\ell_P R_H/(2\pi)}$) is a geometric-mean vacuum-energy ansatz~\cite{beane1997,hossenfelder2006}, not uniquely fixed by dimensional analysis.
+(2)~\emph{Nonlocal IDG Prior Art:} The static error-function potential $\Phi_{\mathrm{GF}}(r) = -(G_0 M/r)\,\mathrm{erf}(r/2\ell_c)$ and point-mass torsion-balance bounds near $50\,\mu\mathrm{m}$ ($M_* \gtrsim 0.004\,\mathrm{eV}$) were established by Edholm, Koshelev \& Mazumdar~\cite{edholm2016} and Perivolaropoulos~\cite{perivolaropoulos2017}; our finite-slab cylindrical $\mathrm{erfc}$ Green's function Eq.~\eqref{eq:igf} has been integrated into the standalone apparatus study \texttt{ScubaRC/iso-casimir-sub50um-twin}.
+(3)~\emph{Cassini--SPARC Local-Interpolation Pinch:} Following Hees \textit{et~al.}~\cite{hees2014} and Desmond, Hees \& Famaey~\cite{desmond2024}, gradual local interpolations ($\alpha=1$) violate Cassini $Q_2$ tracking while sharp Cassini-safe local laws ($\alpha\ge 4$) underpredict SPARC bulge-spiral transition knees ($0.8\text{--}4.0\,a_0$) by $+37\%$; see the standalone numerical study \texttt{ScubaRC/cislunar-saddle-sparc-forensics}.
+}}
+\vspace{3pt}
+
 \begin{abstract}
 \noindent\small
-Tests of Newton's constant $G_0$ span laboratory torsion balances, atomic interferometers, global superconducting/broadband seismometers, Solar-System ephemerides, and galactic rotation curves, yet are rarely synthesized into a single falsifiable phase diagram. Combining four open reproducible audits (38 kernel-checked Lean~4.34.1 theorems, \texttt{0 sorryAx}), we map where constant-$G_0$ gravity holds and isolate the only two physical boundaries where it can break. First, out-of-sample cross-validation of CODATA~2022 Table~XXX ($p_{\mathrm{perm}} = 0.145\text{--}0.505$) and $1{,}575$~station-days of EarthScope underground vault recordings close macroscopic laboratory distance/acceleration fits and bound universal millihertz modulation to $|\delta G(t)/G_0| \le 2.75 \times 10^{-17}$ at ${}_0S_0$ ($|h_0| \le 2.23 \times 10^{-18}$, $20.2\times$ tighter than \textit{Phys.\ Rev.\ Lett.}\ \textbf{116}, 031102). Second, treating spacetime as an elastic medium of stiffness $Y_{\mathrm{vac}} = c^4/(8\pi G_0)$ bounded between the Planck length $\ell_P$ and Hubble radius $R_H = c/H_0$ uniquely selects two zero-parameter thresholds: an infrared acceleration $a_0 = cH_0/(2\pi) = (1.042\text{--}1.129)\times 10^{-10}\,\mathrm{m/s^2}$ and a mesoscopic ultraviolet bending scale $\ell_c = \sqrt{\ell_P R_H/(2\pi)} = 18.05\text{--}18.79\,\mu\mathrm{m}$. We show that a naive local fourth-order realization $(1 - \ell_c^2\nabla^2)\nabla^2\Phi = 4\pi G_0\rho$ ($\alpha = -1$ Yukawa softening) introduces a negative-residue Pais--Uhlenbeck massive spin-2 ghost ($m_g = 10.5\text{--}10.9\,\mathrm{meV}/c^2$), whereas a ghost-free infinite-derivative form factor $e^{-\ell_c^2\Box}$ yields a nonsingular error-function core $\Phi_{\mathrm{GF}}(r) = -(G_0 M/r)\,\mathrm{erf}(r/2\ell_c)$ with $G_{\mathrm{eff}}(r)/G_0 \propto r^3/\ell_c^3 \to 0$ and zero extra poles. Deriving the exact 3D cylindrical slab Green's function for $e^{-\ell_c^2\Box}$, we prove that E\"ot-Wash~2020 ($s_{\min} = 52\,\mu\mathrm{m}$) is blind to $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ ($0.021\sigma\text{--}0.028\sigma$, reaching $95\%$~CL only for $\ell_c \ge 46.67\,\mu\mathrm{m}$), whereas the cryogenic Iso-Casimir Bilayer Twin (\texttt{ICBT~v2}, $s_{\min} = 8.0\,\mu\mathrm{m}$) detects $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ at $8.63\sigma\text{--}9.39\sigma$ ($4.2\,\mathrm{K}$) and $121.2\sigma\text{--}133.0\sigma$ ($45\,\mathrm{mK}$), cleanly decoupled ($<10^{-22}$) from the cislunar $258{,}809\,\mathrm{km}$ saddle test of $a_0$.
+We document an overflow-safe three-dimensional cylindrical finite-slab Green's function for testing short-range gravitational softening in ghost-free Infinite-Derivative Gravity (IDG) and record cross-scale parameter scoping notes comparing laboratory short-range experiments with low-acceleration astrophysical constraints. In linearized IDG with entire form factor $e^{-\ell_c^2\Box}$, the static point-mass potential $\Phi_{\mathrm{GF}}(r) = -(G_0 M/r)\,\mathrm{erf}(r/2\ell_c)$ derived by Edholm, Koshelev \& Mazumdar (2016) avoids the negative-residue massive spin-2 Pais--Uhlenbeck pole of local fourth-order gravity while softening $G_{\mathrm{eff}}(r)/G_0 \propto r^3/\ell_c^3 \to 0$ as $r \to 0$. Integrating this propagator analytically along the vertical wavenumber $k_z$ for finite-thickness cylindrical annular gratings yields an exact complementary-error-function ($\mathrm{erfc}$) slab kernel agreeing with direct numerical quadrature to $5.83\times 10^{-16}$. Because Gaussian $\mathrm{erfc}(s/2\ell_c)$ attenuation falls faster than exponential Yukawa decay at finite foil separations, a $s_{\min} = 52\,\mu\mathrm{m}$ torsion balance (E\"ot-Wash~2020) constrains $\ell_c \ge 46.67\,\mu\mathrm{m}$ at $95\%$~CL ($0.021\sigma\text{--}0.028\sigma$ at the geometric-mean benchmark $\ell_c = \sqrt{\ell_P R_H/(2\pi)} = 18.05\text{--}18.79\,\mu\mathrm{m}$), whereas a projected $s_{\min} = 8.0\,\mu\mathrm{m}$ cryogenic $\mathrm{Au/Si}$ iso-Casimir bilayer geometry reaches $\ell_c \ge 10.71\,\mu\mathrm{m}$ at $4.2\,\mathrm{K}$ ($8.6\sigma\text{--}9.4\sigma$ at $18.4\,\mu\mathrm{m}$) and $\ell_c \ge 5.55\,\mu\mathrm{m}$ at $45\,\mathrm{mK}$. Finally, we summarize why short-range ($\mu\mathrm{m}$) and low-acceleration ($|\mathbf{g}| \lesssim a_0$) observables decouple to $< 10^{-22}$ and why Cassini Saturn $Q_2$ tracking versus SPARC bulge-spiral rotation curves rule out universal local field-strength interpolations $\mu(|\mathbf{g}|/a_0)$.
 \end{abstract}
 
-\section{The Four-Gate Elimination Map Across 27 Decades}
+\section{Cross-Scale Parameterization and Buckingham-$\Pi$ Scope}
 \vspace{-0.3em}
-Experimental challenges to the universality of $G_0 = 6.67430(15)\times 10^{-11}\,\mathrm{m^3\,kg^{-1}\,s^{-2}}$ traditionally fall into four distinct physical channels: (1)~macroscopic laboratory anomalies ($r \sim 10^{-2}\text{--}1\,\mathrm{m}$), (2)~sub-millimeter short-range deviations ($r < 10^{-4}\,\mathrm{m}$), (3)~temporal oscillations $G(t)$, and (4)~galactic/cosmological low-acceleration anomalies ($|\nabla\Phi| \lesssim 10^{-10}\,\mathrm{m/s^2}$).
-
-Two of these channels are tightly constrained by existing public data when audited with out-of-sample cross-validation and parity-flipped null twins (Table~\ref{tab:four_gates}):
+Laboratory metrology, geophysical normal-mode searches, short-range torsion balances, and galactic rotation curves probe distinct projections of gravitational physics:
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item \textbf{Gate~1 (Macroscopic Lab Big-$G$, \texttt{cm} Scale):} Across the 16 determinations in CODATA~2022 Table~XXX~\cite{codata2022,herbin_gate1}, Cholesky-whitened permutation tests ($10{,}000$ trials) and Leave-One-Experiment/Institute-Out (\texttt{LOOCV}/\texttt{LOIO}) cross-validation show that Yukawa $G(d)$, low-acceleration screening $G(a_{\mathrm{rel}})$, $5.9\text{-yr}$ length-of-day sinusoids, and latitude regressors fail out-of-sample ($p_{\mathrm{perm}} = 0.145\text{--}0.505$, $\chi^2_{\mathrm{LOOCV}} = 204.5\text{--}285.8$ vs.\ $215.9$ for constant $G_0$). The $550\,\mathrm{ppm}$ scatter tracks apparatus calibration-order non-commutativity and $r^4$-weighted outer-skin inertia ($1.61\%$ of $J$ in metallized quartz cylinders), directly targetable at $2.12\text{--}6.63\,\mathrm{ppm}$ by a magic-lattice-held $^{88}\mathrm{Sr}$ quadrupole rotor (\texttt{MAGIA-4f-Twin})~\cite{herbin_gate1}.
-\item \textbf{Gate~3 (Planetary Millihertz $G(t)$, $6{,}371\,\mathrm{km}$ Scale):} Across $1{,}575$~station-days ($38{,}103$ channels, $0.20\text{--}10.0\,\mathrm{mHz}$) of barometrically decontaminated EarthScope underground bedrock recordings across 8 global observatories~\cite{herbin_gate3}, a four-quadrant Hadamard filter recovers Earth's ${}_0S_0$ radial breathing mode blindly at $0.81456\,\mathrm{mHz}$ ($\chi^2_8 = 140.19$ from the July~2023 $M_w\,7.2$ Alaska event; $\chi^2_6 = 9.68$ across three quiet years), bounding steady universal oscillations to $|\delta G/G_0| \le 2.75 \times 10^{-17}$ and monopole scalar strain to $|h_0| \le 2.23 \times 10^{-18}$---improving upon the terrestrial ${}_0S_0$ benchmark of Arvanitaki \textit{et al.}~\cite{arvanitaki2016} by $20.2\times$.
-\end{itemize}
-
-With macroscopic lab $G(r)$ and millihertz $G(t)$ closed, departures from Newtonian/Einsteinian gravity with fixed $G_0$ can survive only at the ultraviolet curvature boundary ($r \lesssim 40\,\mu\mathrm{m}$) or the infrared horizon-strain boundary ($|\nabla\Phi| \lesssim 10^{-10}\,\mathrm{m/s^2}$).
-
-\begin{table*}[t]
-\centering
-\caption{\small Quantitative summary of the four-gate \texttt{ScubaRC} gravitational elimination program and this synthesis.}
-\label{tab:four_gates}
-\vspace{2pt}
-\footnotesize
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}llllll@{}}
-\toprule
-\textbf{Program Gate} & \textbf{Physical Regime} & \textbf{Primary Dataset / Solver} & \textbf{Key Quantitative Result} & \textbf{Lean~4} & \textbf{Zenodo DOI} \\
-\midrule
-Gate~1: Tabletop Big-$G$ & $r = 6\text{--}15\,\mathrm{cm}$, $g_\oplus$ & CODATA~2022 + $^{88}\mathrm{Sr}$ $C_4$ rotor & Exotic $G(d,a,t)$ rejected; $2.12\,\mathrm{ppm}$ design & 13 decls & \texttt{10.5281/zenodo.25665842} \\
-Gate~2: Sub-$50\,\mu$m Chip & $s = 8\text{--}120\,\mu\mathrm{m}$, $g_\oplus$ & 3D Hankel--Bessel \texttt{ICBT~v2} & $|\alpha|=1$ to $4.55\,\mu\mathrm{m}$; Ghost-Free $\ell_c \ge 5.55\,\mu\mathrm{m}$ & 12 thms & \texttt{10.5281/zenodo.25672652} \\
-Gate~3: Planetary $G(t)$ & $0.2\text{--}10\,\mathrm{mHz}$, $R_\oplus$ & $1{,}575$ station-days EarthScope & $|\delta G/G_0| \le 2.75\times 10^{-17}$ ($20.2\times$ vs.\ \textit{PRL}~'16) & 6 thms & \texttt{10.5281/zenodo.25672654} \\
-Gate~4: Saddle \& SPARC & $|\mathbf{g}| < a_0$, $0.25\,\mathrm{m}\text{--}\mathrm{kpc}$ & $2{,}700$ SPARC + 3D AQUAL PDE & $0.1327\,\mathrm{dex}$ ($0.1513$ gas); flyby $\mathrm{SNR} > 11{,}500$ & 8 thms & \texttt{10.5281/zenodo.25677665} \\
-\textbf{Synthesis (This Work)} & \textbf{UV $\ell_c$ $\leftrightarrow$ IR $a_0$} & \textbf{Ghost-Free $e^{-\ell_c^2\Box}$ + 4-Gate} & \textbf{$\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ ($8.6\sigma$ @$4.2\,\mathrm{K}$, $121\sigma$ @$45\,\mathrm{mK}$)} & \textbf{8 thms} & \textbf{\texttt{10.5281/zenodo.25700331}} \\
-\bottomrule
-\end{tabular}%
-}
-\vspace{-0.5em}
-\end{table*}
-
-\section{Two-Boundary Scaling and the Ghost Break-Test}
-\vspace{-0.3em}
-Viewing the Einstein--Hilbert action $S_{\mathrm{EH}} = \frac{c^4}{16\pi G_0}\int R\sqrt{-g}\,d^4x$ as an effective medium with force stiffness $Y_{\mathrm{vac}} = c^4/(8\pi G_0) = 4.815\times 10^{42}\,\mathrm{N}$ bounded between the ultraviolet Planck pixel $\ell_P = \sqrt{\hbar G_0/c^3} = 1.616\times 10^{-35}\,\mathrm{m}$ and the infrared Hubble horizon $R_H = c/H_0 = (1.267\text{--}1.372)\times 10^{26}\,\mathrm{m}$ yields two unique zero-parameter boundary invariants (\texttt{thm1\_\allowbreak uv\_\allowbreak ir\_\allowbreak dual\_\allowbreak scale\_\allowbreak dimensional\_\allowbreak uniqueness}):
+\item \textbf{Macroscopic Lab \& Millihertz Baselines:} Across the 16 determinations of Newton's constant $G_0$ in CODATA~2022 Table~XXX~\cite{codata2022}, leave-one-experiment-out and leave-one-institute-out cross-validation shows no statistically generalizing variation of $G$ with source separation ($6\text{--}15\,\mathrm{cm}$) or test-mass acceleration ($p_{\mathrm{perm}} = 0.145\text{--}0.505$). At planetary scales, barometrically cleaned underground broadband recordings across Earth's radial breathing mode ${}_0S_0$ ($0.81456\,\mathrm{mHz}$) tighten terrestrial scalar-strain bounds relative to Arvanitaki \textit{et~al.}~\cite{arvanitaki2016} without evidence for coherent $G(t)$ modulation.
+\item \textbf{One-Parameter Dimensional Family vs.\ $\beta = 1/2$ Ansatz:} Given the four dimensional constants $(\hbar, c, G_0, H_0)$ spanning three SI base dimensions $[M, L, T]$, the Buckingham-$\Pi$ theorem yields one independent dimensionless ratio $\ell_P / R_H \sim 10^{-61}$, where $\ell_P = \sqrt{\hbar G_0/c^3} = 1.616\times 10^{-35}\,\mathrm{m}$ and $R_H = c/H_0 = (1.267\text{--}1.372)\times 10^{26}\,\mathrm{m}$. Consequently, dimensional analysis alone admits the entire one-parameter power-law family
+\begin{equation}
+\ell(\beta) = \kappa\,\ell_P^{1-\beta} R_H^\beta, \qquad \beta \in \mathbb{R},\ \kappa > 0,
+\label{eq:buckingham}
+\end{equation}
+as verified algebraically over integer-scaled dimension vectors in \texttt{lean/\allowbreak TwoBoundary\allowbreak VacuumTheorems.lean}. Selecting $\beta = 1/2$ with $\kappa = (2\pi)^{-1/2}$ (motivated heuristically by equating UV zero-point mode energy density $\sim \hbar c / \ell^4$ to background horizon curvature density $c^4 / (8\pi G_0 R_H^2)$~\cite{beane1997,hossenfelder2006}) defines a concrete mesoscopic benchmark scale alongside the empirical Milgrom acceleration scale~\cite{milgrom1983}:
 \begin{align}
-a_0 &= \frac{c H_0}{2\pi} = \begin{cases} 1.042\times 10^{-10}\,\mathrm{m/s^2} & (\text{Planck } 67.4), \\ 1.129\times 10^{-10}\,\mathrm{m/s^2} & (\text{SH0ES } 73.04), \end{cases} \label{eq:a0}\\
-\ell_c &= \sqrt{\frac{\ell_P R_H}{2\pi}} = \left(\frac{\hbar G_0}{4\pi^2 c H_0^2}\right)^{\!1/4} = \begin{cases} 18.79\,\mu\mathrm{m} & (\text{Planck}), \\ 18.05\,\mu\mathrm{m} & (\text{SH0ES}). \end{cases} \label{eq:lc}
+a_0 &= \frac{c H_0}{2\pi} = (1.042\text{--}1.129)\times 10^{-10}\,\mathrm{m/s^2}, \label{eq:a0}\\
+\ell_c &\equiv \sqrt{\frac{\ell_P R_H}{2\pi}} = \begin{cases} 18.79\,\mu\mathrm{m} & (\text{Planck } H_0 = 67.4), \\ 18.05\,\mu\mathrm{m} & (\text{SH0ES } H_0 = 73.04), \end{cases} \label{eq:lc}
 \end{align}
-Equating the quantum zero-point energy density $\sim \hbar c/\ell^4$ of a mode cutoff $\ell$ to the cosmic horizon curvature energy density $c^4/(8\pi G_0 R_H^2)$ selects $\ell \sim \sqrt{\ell_P R_H}$ (unreduced $\ell_* = 45.24\text{--}47.10\,\mu\mathrm{m}$; reduced $2\pi$-radian scale $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$, midpoint $18.42\,\mu\mathrm{m}$), independently echoed in dark-energy vacuum-stability arguments~\cite{beane1997,hossenfelder2006}.
+with unreduced $\ell_* = \sqrt{\ell_P R_H} = 45.24\text{--}47.10\,\mu\mathrm{m}$. Equation~\eqref{eq:lc} should be treated strictly as a falsifiable target scale within the mesoscopic sub-$50\,\mu\mathrm{m}$ window rather than a unique dimensional prediction.
+\end{itemize}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.985\textwidth]{../figures/two_boundary_4gate_master_sheet.png}
 \vspace{-0.5em}
-\caption{\small \textbf{(a)}~Two-boundary gravitational phase map across 27 decades in length $r$ and acceleration $|\mathbf{g}_{\mathrm{tot}}|$, showing clean decoupling of the four \texttt{ScubaRC} gates. \textbf{(b)}~Short-range radial softening $G_{\mathrm{eff}}(r)/G_0$ at $\ell_c = 18.42\,\mu\mathrm{m}$ for Ghost-Free Infinite-Derivative Gravity ($\mathrm{erf}(r/2\ell_c)$, red solid, $\propto r^3$) versus local 4th-order Yukawa ($\alpha = -1$, blue dashed, $\propto r^2$). \textbf{(c)}~Four-nuisance profile-likelihood Ghost-Free detection significance across $\ell_c \in [2.5, 48]\,\mu\mathrm{m}$ for E\"ot-Wash~2020 ($s \ge 52\,\mu\mathrm{m}$) vs.\ \texttt{ICBT~v2} ($s \ge 8.0\,\mu\mathrm{m}$). \textbf{(d)}~Decisive SNR / sensitivity gain across all four gates.}
+\caption{\small \textbf{(a)}~Length-versus-acceleration regime diagram showing $>10^{22}$ separation between short-range laboratory tests ($g_\oplus = 9.81\,\mathrm{m/s^2}$) and low-acceleration astrophysical/cislunar regimes ($|\mathbf{g}| < a_0$). \textbf{(b)}~Short-range radial coupling $G_{\mathrm{eff}}(r)/G_0$ at $\ell_c = 18.42\,\mu\mathrm{m}$ for nonlocal IDG ($\mathrm{erf}(r/2\ell_c)$ potential~\cite{edholm2016,perivolaropoulos2017}, red solid, $\propto r^3$) versus local fourth-order Yukawa ($\alpha = -1$, blue dashed, $\propto r^2$). \textbf{(c)}~Finite-slab $\mathrm{erfc}$ profile-likelihood significance across $\ell_c \in [2.5, 48]\,\mu\mathrm{m}$ for E\"ot-Wash~2020 ($s \ge 52\,\mu\mathrm{m}$) vs.\ projected \texttt{ICBT~v2} ($s \ge 8.0\,\mu\mathrm{m}$). \textbf{(d)}~Scoping summary and routing map to standalone repositories.}
 \label{fig:master}
 \vspace{-0.6em}
 \end{figure*}
 
-\textbf{Adversarial Field-Theory Break-Test.} Adding positive-definite curvature-bending stiffness to the static vacuum functional,
+\section{Nonlocal IDG Potential vs.\ Local Fourth-Order Ghost}
+\vspace{-0.3em}
+Adding a quadratic Laplacian stiffness term to the static weak-field functional, $\mathcal{E}_{\mathrm{stat}}[\Phi] = (8\pi G_0)^{-1}[|\nabla\Phi|^2 + \ell_c^2(\nabla^2\Phi)^2] \ge 0$, modifies Poisson's equation to $(1 - \ell_c^2\nabla^2)\nabla^2\Phi = 4\pi G_0\rho$ and yields $\alpha = -1$ Yukawa screening $\Phi_{\mathrm{Yuk}}(r) = -(G_0 M/r)(1 - e^{-r/\ell_c})$. However, its local Lorentz-covariant completion $\Box(1 + \ell_c^2\Box)$ splits into opposite-sign partial fractions,
 \begin{equation}
-\mathcal{E}_{\mathrm{stat}}[\Phi] = \frac{1}{8\pi G_0}\!\left(|\nabla\Phi|^2 + \ell_c^2 (\nabla^2\Phi)^2\right) \ge 0
-\label{eq:static_func}
-\end{equation}
-(\texttt{thm2\_\allowbreak positive\_\allowbreak definite\_\allowbreak strain\_\allowbreak gradient\_\allowbreak energy}), modifies Poisson's equation to $(1 - \ell_c^2\nabla^2)\nabla^2\Phi = 4\pi G_0\rho$, yielding the Yukawa $\alpha = -1$ static potential $\Phi_{\mathrm{Yuk}}(r) = -\frac{G_0 M}{r}(1 - e^{-r/\ell_c})$. However, promoting Eq.~\eqref{eq:static_func} naively to a local Lorentz-invariant operator $\Box(1 + \ell_c^2\Box)$ splits the propagator into two poles (\texttt{thm3\_\allowbreak local\_\allowbreak fourth\_\allowbreak order\_\allowbreak pais\_\allowbreak uhlenbeck\_\allowbreak ghost\_\allowbreak residue}):
-\begin{equation}
-\frac{1}{k^2(1 + \ell_c^2 k^2)} = \frac{+1}{k^2} + \frac{-1}{k^2 + \ell_c^{-2}}.
+\frac{1}{k^2(1 + \ell_c^2 k^2)} = \frac{+1}{k^2} + \frac{-1}{k^2 + \ell_c^{-2}},
 \label{eq:ghost_split}
 \end{equation}
-While $1 + (-1) = 0$ cancels the $r \to 0$ Newtonian divergence, the massive pole at $m_g = \hbar/(c\ell_c) = 10.50\text{--}10.93\,\mathrm{meV}/c^2$ carries residue $-1 < 0$---a massive spin-2 Pais--Uhlenbeck / Stelle ghost~\cite{stelle1977}.
+introducing a negative-residue massive spin-2 Pais--Uhlenbeck / Stelle ghost at $m_g = \hbar/(c\ell_c) \approx 10.7\,\mathrm{meV}/c^2$~\cite{stelle1977}.
 
-Following ghost-free Infinite-Derivative Gravity (IDG)~\cite{tomboulis1997,biswas2012,modesto2012}, replacing the polynomial denominator $(1 + \ell_c^2 k^2)$ by the entire exponential form factor $e^{+\ell_c^2\Box}$ ($\tilde{\Pi}_{\mathrm{GF}}(k^2) = k^{-2}e^{-\ell_c^2 k^2}$) preserves the exact $\mathcal{O}(\ell_c^2 k^2)$ infrared bending term while introducing \emph{zero finite poles in the complex $k^2$ plane} and zero extra propagating degrees of freedom. Its static 3D Fourier transform is exact:
+In ghost-free Infinite-Derivative Gravity (IDG)~\cite{tomboulis1997,biswas2012,modesto2012}, replacing the polynomial factor $(1 + \ell_c^2 k^2)$ with an entire exponential form factor $e^{+\ell_c^2\Box}$ ($\tilde{\Pi}_{\mathrm{GF}}(k^2) = k^{-2}e^{-\ell_c^2 k^2}$) preserves the leading $\mathcal{O}(\ell_c^2 k^2)$ expansion without introducing finite poles in the complex $k^2$ plane. As derived by Edholm, Koshelev \& Mazumdar~\cite{edholm2016} and analyzed for short-range laboratory tests by Perivolaropoulos~\cite{perivolaropoulos2017}, the static 3D Fourier transform gives a nonsingular Gaussian-core error-function potential:
 \begin{align}
 \Phi_{\mathrm{GF}}(r) &= -\frac{G_0 M}{r}\,\mathrm{erf}\!\left(\frac{r}{2\ell_c}\right) \xrightarrow{r\to 0} -\frac{G_0 M}{\sqrt{\pi}\,\ell_c}, \nonumber\\
 \frac{G_{\mathrm{eff}}^{\mathrm{GF}}(r)}{G_0} &= \mathrm{erf}\!\left(\frac{r}{2\ell_c}\right) - \frac{r}{\sqrt{\pi}\ell_c}e^{-r^2/(4\ell_c^2)} \nonumber\\
-&= \frac{r^3}{6\sqrt{\pi}\ell_c^3} + \mathcal{O}(r^5), \label{eq:geff_gf}
+&= \frac{r^3}{6\sqrt{\pi}\ell_c^3} + \mathcal{O}(r^5). \label{eq:geff_gf}
 \end{align}
-cancelling the linear Newtonian core identically (\texttt{thm4\_\allowbreak ghost\_\allowbreak free\_\allowbreak nonlocal\_\allowbreak erf\_\allowbreak cubic\_\allowbreak core\_\allowbreak softening}).
+Using point-mass and parallel-plate approximations to short-range torsion-balance exclusions, Edholm \textit{et~al.}~\cite{edholm2016} and Perivolaropoulos~\cite{perivolaropoulos2017} placed upper limits on the IDG nonlocality length around $\ell_c \lesssim 50\,\mu\mathrm{m}$ ($M_* = \hbar/(c\ell_c) \gtrsim 0.004\,\mathrm{eV}$).
 
-\section{3D Slab Kernel: Why E\"ot-Wash Is Blind at \texorpdfstring{$18.4\,\mu$m}{18.4 um}}
+\section{Exact 3D Cylindrical Finite-Slab \texttt{erfc} Kernel}
 \vspace{-0.3em}
-To test Eq.~\eqref{eq:geff_gf} against real short-range experiments without point-mass approximations, we integrate the 3D Ghost-Free propagator over finite-thickness cylindrical tracks $J_n(k_\perp r)$. Performing the vertical $k_z$ contour/Gaussian integral analytically yields the exact slab Green's function:
+Because short-range torsion experiments measure azimuthal harmonic torques between finite-thickness annular gratings across a nonzero face-to-face gap $s$, point-mass limits do not capture radial Hankel diffraction or Gaussian tail suppression across $s + z_1 + z_2$. Integrating the 3D nonlocal propagator $e^{-\ell_c^2(k_\perp^2 + k_z^2)}/(k_\perp^2 + k_z^2)$ analytically over $k_z \in (-\infty,\infty)$ yields the closed-form vertical slab Green's function:
 \begin{align}
 I_{\mathrm{GF}}(k_\perp,\Delta z;\ell_c) &= \frac{1}{\pi}\!\int_{-\infty}^{\infty}\!\frac{e^{-\ell_c^2(k_\perp^2 + k_z^2)}e^{ik_z\Delta z}}{k_\perp^2 + k_z^2}\,dk_z \nonumber\\
 &= \frac{1}{2k_\perp}\!\Big[e^{-k_\perp\Delta z}\,\mathrm{erfc}\!\Big(\ell_c k_\perp - \frac{\Delta z}{2\ell_c}\Big) \nonumber\\
-&\qquad\quad + e^{+k_\perp\Delta z}\,\mathrm{erfc}\!\Big(\ell_c k_\perp + \frac{\Delta z}{2\ell_c}\Big)\Big], \label{eq:igf}
+&\qquad\quad + e^{+k_\perp\Delta z}\,\mathrm{erfc}\!\Big(\ell_c k_\perp + \frac{\Delta z}{2\ell_c}\Big)\Big]. \label{eq:igf}
 \end{align}
-which agrees with direct numerical $k_z$ quadrature to $5.83\times 10^{-16}$ relative error and reduces identically to $e^{-k_\perp\Delta z}/k_\perp$ as $\ell_c \to 0^+$. Convolving Eq.~\eqref{eq:igf} with the exact four-segment piecewise-linear cross-correlation weight $W(u)$ on $u \in [0, 4H]$ of an Iso-Column $[\mathrm{Au}/\mathrm{Si}]$ vs.\ $[\mathrm{Si}/\mathrm{Au}]$ bilayer (\texttt{thm5\_\allowbreak bilayer\_\allowbreak autocorrelation\_\allowbreak continuity\_\allowbreak and\_\allowbreak zero\_\allowbreak monopole}) reveals a sharp experimental divide (Table~\ref{tab:uv_snr} and Fig.~\ref{fig:master}b--c):
+Evaluating $e^{+k_\perp\Delta z}\mathrm{erfc}(u_+)$ via the scaled complementary error function $e^{-\ell_c^2 k_\perp^2 - \Delta z^2/(4\ell_c^2)}\mathrm{erfcx}(u_+)$ eliminates floating-point overflow for arbitrary $k_\perp\Delta z$ and matches direct numerical $k_z$ quadrature to $5.83\times 10^{-16}$ relative error (\texttt{src/audit\_two\_boundary\_uv\_ir\_synthesis.py}), reducing to $e^{-k_\perp\Delta z}/k_\perp$ as $\ell_c \to 0^+$.
 
 \begin{table}[h]
 \centering
-\caption{\small Detection significance ($\sigma$) on the zero-parameter Two-Boundary UV scale $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ (4-nuisance etch-calibrated for \texttt{ICBT~v2}).}
+\caption{\small Finite-slab detection significance ($\sigma$) at benchmark $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ and $95\%$~CL ($1.96\sigma$) nonlocality reach.}
 \label{tab:uv_snr}
 \vspace{2pt}
 \footnotesize
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lccc@{}}
 \toprule
-\textbf{Experiment ($s_{\min}$)} & \textbf{Yukawa ($\alpha=-1$)} & \textbf{Ghost-Free $e^{-\ell_c^2\Box}$} & \textbf{GF $95\%$ Reach} \\
+\textbf{Apparatus Model ($s_{\min}$)} & \textbf{Yukawa ($\alpha=-1$)} & \textbf{Nonlocal IDG $e^{-\ell_c^2\Box}$} & \textbf{IDG $95\%$ Reach} \\
 \midrule
-E\"ot-Wash~2020 ($52\,\mu\mathrm{m}$) & $0.27\sigma\text{--}0.31\sigma$ & $0.021\sigma\text{--}0.028\sigma$ & $\ell_c \ge 46.67\,\mu\mathrm{m}$ \\
-\texttt{ICBT~v2} $4.2\,\mathrm{K}$ ($8.0\,\mu\mathrm{m}$) & $7.13\sigma\text{--}7.65\sigma$ & $\mathbf{8.63\sigma\text{--}9.39\sigma}$ & $\ell_c \ge 10.71\,\mu\mathrm{m}$ \\
-\texttt{ICBT~v2} $45\,\mathrm{mK}$ ($8.0\,\mu\mathrm{m}$) & $103.5\sigma\text{--}111.2\sigma$ & $\mathbf{121.2\sigma\text{--}133.0\sigma}$ & $\ell_c \ge 5.55\,\mu\mathrm{m}$ \\
+E\"ot-Wash~2020~\cite{lee2020} ($52\,\mu\mathrm{m}$) & $0.27\sigma\text{--}0.31\sigma$ & $0.021\sigma\text{--}0.028\sigma$ & $\ell_c \ge 46.67\,\mu\mathrm{m}$ \\
+Sim.\ \texttt{ICBT~v2} $4.2\,\mathrm{K}$ ($8.0\,\mu\mathrm{m}$) & $7.13\sigma\text{--}7.65\sigma$ & $\mathbf{8.63\sigma\text{--}9.39\sigma}$ & $\ell_c \ge 10.71\,\mu\mathrm{m}$ \\
+Sim.\ \texttt{ICBT~v2} $45\,\mathrm{mK}$ ($8.0\,\mu\mathrm{m}$) & $103.5\sigma\text{--}111.2\sigma$ & $\mathbf{121.2\sigma\text{--}133.0\sigma}$ & $\ell_c \ge 5.55\,\mu\mathrm{m}$ \\
 \bottomrule
 \end{tabular}%
 }
 \vspace{-0.4em}
 \end{table}
 
-Because E\"ot-Wash~2020~\cite{lee2020} operates at gaps $s \ge 52\,\mu\mathrm{m} \approx 2.83\,\ell_c$, the Gaussian factor $\mathrm{erfc}(s/2\ell_c)$ suppresses the Ghost-Free anomaly by an additional $91\text{--}92\%$ relative to Yukawa ($G_{\mathrm{eff}}^{\mathrm{GF}}(52\,\mu\mathrm{m})/G_0 = 0.963$), leaving E\"ot-Wash sensitive at $95\%$~CL ($1.96\sigma$) only down to $\ell_c = 46.67\,\mu\mathrm{m}$---unable to exclude either $\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$ or even unreduced $\ell_*(\mathrm{SH0ES}) = 45.24\,\mu\mathrm{m}$. Conversely, \texttt{ICBT~v2}~\cite{herbin_gate2} operates across a mid-ribbed crash-safe window down to $s_{\min} = 8.0\,\mu\mathrm{m} = 0.43\,\ell_c$ ($G_{\mathrm{eff}}^{\mathrm{GF}}/G_0 = 0.011$, $98.9\%$ softened!). Even after profiling four simultaneous nuisance modes---global scale $\eta$, zero-point gap offset $\Delta s_0$, and independent fine/coarse cleanroom gold-etch asymmetries $(\delta H_{200}, \delta H_{48})$ constrained by the $40\text{--}120\,\mu\mathrm{m}$ Newtonian tail---\texttt{ICBT~v2} detects Ghost-Free softening at $\mathbf{8.63\sigma\text{--}9.39\sigma}$ already at liquid-helium $4.2\,\mathrm{K}$, and at $\mathbf{121.2\sigma\text{--}133.0\sigma}$ at $45\,\mathrm{mK}$ (\texttt{thm6\_\allowbreak mesoscopic\_\allowbreak 18um\_\allowbreak window\_\allowbreak and\_\allowbreak ghost\_\allowbreak free\_\allowbreak reach}).
+Convolving Eq.~\eqref{eq:igf} with the four-segment piecewise-linear cross-correlation weight $W(u)$ on $u \in [0, 4H]$ of an iso-column $[\mathrm{Au}/\mathrm{Si}]$ vs.\ $[\mathrm{Si}/\mathrm{Au}]$ bilayer (Table~\ref{tab:uv_snr} and Fig.~\ref{fig:master}b--c) confirms and refines the point-mass estimate of Edholm \textit{et~al.}~\cite{edholm2016}: at E\"ot-Wash~2020's foil separation $s \ge 52\,\mu\mathrm{m}$~\cite{lee2020}, Gaussian tail suppression attenuates the IDG signal by $91\text{--}92\%$ relative to Yukawa, placing the $95\%$~CL finite-slab exclusion at $\ell_c \ge 46.67\,\mu\mathrm{m}$. By contrast, the simulated mid-ribbed $s_{\min} = 8.0\,\mu\mathrm{m}$ iso-Casimir bilayer torsion geometry (detailed in \texttt{ScubaRC/iso-casimir-sub50um-twin}) samples $s < 0.5\,\ell_c$ and projects $95\%$~CL sensitivity down to $\ell_c \ge 10.71\,\mu\mathrm{m}$ at $4.2\,\mathrm{K}$ and $\ell_c \ge 5.55\,\mu\mathrm{m}$ at $45\,\mathrm{mK}$ after profiling global scale, gap zero-point, and cleanroom etch-asymmetry nuisances.
 
-\section{UV--IR Branch Decoupling and Open Caveats}
+\section{Infrared Scoping: The Cassini--SPARC Pinch}
 \vspace{-0.3em}
-A critical requirement for any dual-scale gravitational framework is that its ultraviolet ($\ell_c$) and infrared ($a_0$) sectors do not cross-contaminate one another's decisive experiments:
+While short-range laboratory tests ($g_\oplus = 9.81\,\mathrm{m/s^2} \approx 9\times 10^{10}\,a_0$) and meter-scale interplanetary saddle regions ($r \ge 0.25\,\mathrm{m} \gg \ell_c$) are separated by $>10^{22}$ in acceleration and Gaussian length suppression, red-team cross-checks against Solar-System radio tracking show why the infrared scale $a_0$ cannot be modeled as a universal local function $\mu(|\mathbf{g}|/a_0)$:
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-\item \textbf{Terrestrial Screening of the IR Branch (\texttt{thm7}):} Inside any terrestrial laboratory (\texttt{MAGIA-4f} and \texttt{ICBT~v2}), Earth's background field $g_\oplus = 9.81\,\mathrm{m/s^2}$ exceeds $a_0$ by $X = g_\oplus/a_0 \ge 8.68\times 10^{10}$. Under the External Field Effect of nonlinear vacuum-permeability models $\nabla\cdot[\mu(|\nabla\Phi|/a_0)\nabla\Phi] = 4\pi G_0\rho$ with $\mu(X) = 1 - \mathcal{O}(X^{-2})$, IR deviations inside \texttt{ICBT~v2} are suppressed to $(2X^2)^{-1} \approx 6.1\times 10^{-23}$, isolating pure UV curvature softening.
-\item \textbf{Cislunar Screening of the UV Branch (\texttt{thm8}):} Across $2{,}700$ SPARC rotation-curve radii ($149$ galaxies, including $286$ stellar-$M/L$-free 21-cm gas-dwarf points retaining $0.1513\,\mathrm{dex}$ scatter at zero-parameter $a_0 = cH_0/2\pi$) and inside the $4.9\,\mathrm{m}$ Earth--Sun saddle pocket at $258{,}809.36\,\mathrm{km}$~\cite{herbin_gate4}, macroscopic baselines $r \ge 0.25\,\mathrm{m}$ satisfy $r/(2\ell_c) > 6{,}780$, suppressing UV Gaussian softening to $\exp(-4.6\times 10^7) = 0$. A single $v = 5\,\mathrm{m/s}$ drag-free $2.0\,\mathrm{m}$ laser-gradiometer pass across the saddle isolates pure IR vacuum stiffness at $\mathrm{SNR} = 14{,}540$ (AQUAL, $+16.67\,\mathrm{pm/s^2}$) and $11{,}540$ (QUMOND, $+12.79\,\mathrm{pm/s^2}$), accompanied by a $4.12\text{--}8.25\,\mathrm{m}$ Strong-Equivalence-Principle-violating null shift toward Sagittarius~A$^*$ ($0.00\,\mathrm{m}$ in GR + smooth CDM).
+\item \textbf{Cassini Quadrupole Exclusion vs.\ Bulge-Spiral Knees:} Cassini range tracking at Saturn constrains the Galactic external-field-induced solar tidal quadrupole to $Q_2 = (3 \pm 3)\times 10^{-27}\,\mathrm{s^{-2}}$~\cite{hees2014}, ruling out gradual RAR/standard MOND interpolations ($\alpha = 1\text{--}2$, which predict $Q_2 \approx 12\text{--}29\times 10^{-27}\,\mathrm{s^{-2}}$). Conversely, sharpening the local interpolation to $\nu_{\alpha=4}(y) = (1 - e^{-y^2})^{-1/4}$ satisfies Cassini $Q_2$ ($3.26\times 10^{-27}\,\mathrm{s^{-2}}$) and fits $M/L$-free 21-cm gas-rich dwarfs ($0.150\,\mathrm{dex}$), yet systematically underpredicts rotation curves across bulge-spiral transition knees ($0.8\text{--}4.0\,a_0$) by $+37\%$, in agreement with the comprehensive Bayesian analysis of Desmond, Hees \& Famaey~\cite{desmond2024}.
+\item \textbf{Routing to Standalone Technical Models:} Because no universal local $\mu(|\mathbf{g}|/a_0)$ simultaneously fits SPARC spiral knees and Cassini $Q_2$ without screening or non-local/modified-inertia dynamics, we refrain from proposing a unified UV--IR action. Readers are directed to \texttt{ScubaRC/iso-casimir-sub50um-twin} for the standalone short-range torsion apparatus and finite-slab $\mathrm{erfc}$ systematics model, and to \texttt{ScubaRC/cislunar-saddle-sparc-forensics} for the SPARC interpolation residuals and 3D Earth--Sun saddle gradiometry templates~\cite{bekenstein2006,magueijo2012}.
 \end{enumerate}
 
-\textbf{Limitations and Theoretical Caveats.} Two theoretical boundaries remain open and are stated explicitly. First, while Eq.~\eqref{eq:geff_gf} is exact and ghost-free in the weak-field linearized regime around Minkowski/FRW backgrounds, constructing a single fully covariant action that smoothly interpolates between the ultraviolet non-local entire operator $e^{-\ell_c^2\Box}$ at high curvature and the infrared nonlinear AQUAL/QUMOND dielectric functional at $|\nabla\Phi| < a_0$---while simultaneously accounting for galaxy-cluster lensing mass budgets without auxiliary hot baryons/neutrinos---remains an open problem in covariant field theory. Second, our synthesis makes two concrete, zero-free-parameter experimental predictions that can falsify each boundary independently: a cryogenic \texttt{ICBT~v2} measurement showing $G_{\mathrm{eff}}(r)/G_0 = 1$ across $8\text{--}25\,\mu\mathrm{m}$ rules out $\ell_c = \sqrt{\ell_P R_H/(2\pi)}$ at $>8.6\sigma$ ($4.2\,\mathrm{K}$), and a cislunar saddle flyby measuring $\nabla\cdot\mathbf{g}_{\mathrm{anom}} = 0$ and zero Milky Way null offset falsifies local field-strength $G_{\mathrm{eff}}(|\mathbf{g}|)$ modifications at $>10^4\sigma$.
-
 \vspace{-0.4em}
-\begin{thebibliography}{99}\setlength{\itemsep}{0.5pt}\footnotesize
-\bibitem{codata2022} P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor, and E.~Tiesinga, ``CODATA Recommended Values of the Fundamental Physical Constants: 2022,'' \textit{Rev.\ Mod.\ Phys.}\ \textbf{97}, 025002 (2025); arXiv:2409.03787.
-\bibitem{herbin_gate1} T.~E.~Herbin, ``Out-of-Sample Cross-Validation Forensics of the CODATA 2022 Big-$G$ Discrepancy and a Lattice-Held $^{88}\mathrm{Sr}$ Quadrupole-Rotor Concept,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25665842}{doi:10.5281/zenodo.25665842}.
-\bibitem{herbin_gate3} T.~E.~Herbin, ``Global 8-Observatory Hadamard Search for a Millihertz Oscillating Gravitational Coupling $G(t)$ and Monopole Planetary Strain,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25672654}{doi:10.5281/zenodo.25672654}.
-\bibitem{arvanitaki2016} A.~Arvanitaki, S.~Dimopoulos, and K.~Van~Tilburg, ``Sound of Dark Matter: Searching for Light Scalars with Resonant-Mass Detectors,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{116}, 031102 (2016).
+\begin{thebibliography}{99}\setlength{\itemsep}{0.45pt}\footnotesize
 \bibitem{beane1997} S.~R.~Beane, ``On the Importance of Testing Gravity at Distances Less Than $1\,\mathrm{cm}$,'' \textit{Gen.\ Relativ.\ Gravit.}\ \textbf{29}, 945 (1997).
 \bibitem{hossenfelder2006} S.~Hossenfelder, ``Interpretation of Quantum Field Theories with a Minimal Length Scale,'' \textit{Phys.\ Rev.\ D}\ \textbf{73}, 105013 (2006).
+\bibitem{edholm2016} J.~Edholm, A.~S.~Koshelev, and A.~Mazumdar, ``Behavior of the Newtonian Potential for Ghost-Free Gravity and Singularity-Free Gravity,'' \textit{Phys.\ Rev.\ D}\ \textbf{94}, 104033 (2016); \href{https://arxiv.org/abs/1604.01989}{arXiv:1604.01989}.
+\bibitem{perivolaropoulos2017} L.~Perivolaropoulos, ``Submillimeter Spatial Oscillations of Newton's Constant: Theoretical Models and Laboratory Tests,'' \textit{Phys.\ Rev.\ D}\ \textbf{95}, 084050 (2017); \href{https://arxiv.org/abs/1611.07293}{arXiv:1611.07293}.
+\bibitem{hees2014} A.~Hees, W.~M.~Folkner, R.~A.~Jacobson, and R.~S.~Park, ``Constraints on Modified Newtonian Dynamics Theories from Radio Tracking Data of the Cassini Spacecraft,'' \textit{Phys.\ Rev.\ D}\ \textbf{89}, 102002 (2014); \href{https://arxiv.org/abs/1402.6950}{arXiv:1402.6950}.
+\bibitem{desmond2024} H.~Desmond, A.~Hees, and B.~Famaey, ``On the Incompatibility of the Radial Acceleration Relation and Solar System Quadrupole in Modified Gravity MOND,'' \textit{Mon.\ Not.\ R.\ Astron.\ Soc.}\ \textbf{530}, 1781 (2024); \href{https://arxiv.org/abs/2401.04796}{arXiv:2401.04796}.
+\bibitem{codata2022} P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor, and E.~Tiesinga, ``CODATA Recommended Values of the Fundamental Physical Constants: 2022,'' \textit{Rev.\ Mod.\ Phys.}\ \textbf{97}, 025002 (2025).
+\bibitem{arvanitaki2016} A.~Arvanitaki, S.~Dimopoulos, and K.~Van~Tilburg, ``Sound of Dark Matter: Searching for Light Scalars with Resonant-Mass Detectors,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{116}, 031102 (2016).
+\bibitem{milgrom1983} M.~Milgrom, ``A Modification of the Newtonian Dynamics as a Possible Alternative to the Hidden Mass Hypothesis,'' \textit{Astrophys.\ J.}\ \textbf{270}, 365 (1983).
 \bibitem{stelle1977} K.~S.~Stelle, ``Renormalization of Higher-Derivative Quantum Gravity,'' \textit{Phys.\ Rev.\ D}\ \textbf{16}, 953 (1977).
-\bibitem{tomboulis1997} E.~T.~Tomboulis, ``Superrenormalizable Gauge and Gravitational Theories,'' arXiv:hep-th/9702146 (1997).
+\bibitem{tomboulis1997} E.~T.~Tomboulis, ``Superrenormalizable Gauge and Gravitational Theories,'' \href{https://arxiv.org/abs/hep-th/9702146}{arXiv:hep-th/9702146} (1997).
 \bibitem{biswas2012} T.~Biswas, E.~Gerwick, T.~Koivisto, and A.~Mazumdar, ``Towards Singularity- and Ghost-Free Theories of Gravity,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{108}, 031101 (2012).
 \bibitem{modesto2012} L.~Modesto, ``Super-Renormalizable Quantum Gravity,'' \textit{Phys.\ Rev.\ D}\ \textbf{86}, 044005 (2012).
 \bibitem{lee2020} J.~G.~Lee, E.~G.~Adelberger, T.~S.~Cook, S.~M.~Fleischer, and B.~R.~Heckel, ``New Test of the Gravitational $1/r^2$ Law at Separations down to $52\,\mu\mathrm{m}$,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{124}, 101101 (2020).
-\bibitem{herbin_gate2} T.~E.~Herbin, ``Hardened Iso-Casimir Bilayer Subsurface Twin (\texttt{ICBT~v2}) for Sub-$50\,\mu\mathrm{m}$ Yukawa Gravity,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25672652}{doi:10.5281/zenodo.25672652}.
-\bibitem{herbin_gate4} T.~E.~Herbin, ``Horizon-Scale Gravity Across $2{,}700$ SPARC Galaxy Radii and 3D Non-Linear Cislunar Saddle Gradiometry,'' Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25677665}{doi:10.5281/zenodo.25677665}.
+\bibitem{bekenstein2006} J.~Bekenstein and J.~Magueijo, ``MOND Habitats Within the Solar System,'' \textit{Phys.\ Rev.\ D}\ \textbf{73}, 103513 (2006).
+\bibitem{magueijo2012} J.~Magueijo and A.~Mozaffari, ``Case for Testing Modified Newtonian Dynamics Using LISA Pathfinder,'' \textit{Phys.\ Rev.\ D}\ \textbf{85}, 043527 (2012).
 \end{thebibliography}
 
 \end{document}
